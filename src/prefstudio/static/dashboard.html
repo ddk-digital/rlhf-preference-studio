@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preference Studio · Dashboard</title>
+<style>
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:#1f2937; background:#f8fafc; }
+  header { padding:14px 24px; background:#0b1f3a; color:#fff; display:flex; justify-content:space-between; }
+  header a { color:#7fe3de; }
+  main { max-width:1100px; margin:0 auto; padding:24px; }
+  h2 { color:#0e9f9a; margin-top:32px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #eef2f7; }
+  th { background:#eef7f7; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:#475569; }
+  #board td:last-child { width:35%; }
+  .bar { height:10px; border-radius:5px; background:linear-gradient(90deg,#0e9f9a,#6d4aff); }
+  tr.flag td { background:#fff7ed; }
+  .muted { color:#6b7280; }
+</style>
+</head>
+<body>
+<header><strong>Preference Studio · Dashboard</strong><span><a href="/">Label</a> · <a href="/api/export/dpo">Export DPO JSONL</a></span></header>
+<main>
+  <p class="muted" id="summary">Loading…</p>
+  <h2>Model leaderboard (Bradley–Terry)</h2>
+  <table><thead><tr><th>#</th><th>Model</th><th>Rating</th><th>95% CI</th><th>Comparisons</th><th></th></tr></thead><tbody id="board"></tbody></table>
+  <h2>Annotator quality</h2>
+  <table><thead><tr><th>Annotator</th><th>Labels</th><th>Gold accuracy</th><th>Chose left</th><th>Agrees with consensus</th><th>Flags</th></tr></thead><tbody id="annotators"></tbody></table>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
